@@ -20,6 +20,8 @@ if [[ -f "$INSTALL_DIR/chat/main.go" ]]; then
     fi
 
     if [[ -f "$INSTALL_DIR/chat/aipbx-chat" ]]; then
+        # A restrictive caller umask must not prevent the service user from executing the binary.
+        chmod 0755 "$INSTALL_DIR/chat/aipbx-chat"
         # LDAP phonebook for desk phones (off until turned on in the portal):
         # ports 389/636 need the bind capability; the portal certificate is
         # handed over via a systemd drop-in so www-data never reads the key file

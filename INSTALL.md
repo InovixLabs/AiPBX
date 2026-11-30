@@ -200,7 +200,20 @@ Call recordings are not included — copy `/var/spool/asterisk/monitor` separate
 with `zcat db.sql.gz | sudo mysql` and the files with `sudo tar xzf config.tgz -C /`. Other databases on the same server are not backed up.
 
 ### 3.8 Next Steps
-Trunks, routes, roles, recordings, sounds and troubleshooting: [documentation](docs/README.md).
+
+For the tested UDP registrar profile and browser agent setup, follow the
+[agent setup guide](agent_setup.md).
+
+Follow the [customer installation field guide](docs/customer-installation-field-guide.md) before the
+first external call. It covers SIP identity and registration, an exact-number test route in the
+extension's route group, and checks for local `404 Not Found`, provider authentication and Wi-Fi
+timeouts. Apply the portal changes and verify the live Asterisk config before calling.
+
+If the provider requires a fixed SIP user with no added prefix, follow the portal steps for
+[fixed SIP identity](docs/customer-installation-field-guide.md#fixed-sip-identity-in-the-web-portal).
+Set the auth username, endpoint identity and registration Contact explicitly for that trunk.
+
+See the [documentation index](docs/README.md) for roles, recordings, sounds and other setup guides.
 
 ---
 
